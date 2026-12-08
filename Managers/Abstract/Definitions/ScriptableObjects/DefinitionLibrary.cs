@@ -40,9 +40,9 @@ namespace Framework.Managers.Definitions
 
 		protected bool TryGetDefinitionsFolderPath(out string path)
 		{
-#if UNITY_EDITOR
 			path = null;
 
+#if UNITY_EDITOR
 			if (_definitionsFolder == null)
 			{
 				Debug.LogError($"<color=red>Path to {typeof(T).Name} definitions folder is not set!</color>");
@@ -58,6 +58,8 @@ namespace Framework.Managers.Definitions
 
 			path = assetPath;
 			return true;
+#else
+			return false;
 #endif
 		}
 	}
